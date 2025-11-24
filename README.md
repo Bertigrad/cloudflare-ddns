@@ -37,8 +37,8 @@ You can host `myip.php` yourself (recommended for privacy) or point the script t
 
 On the machine running `cloudflare-ddns.sh`:
 ```
-    sudo apt update
-    sudo apt install curl jq -y
+sudo apt update
+sudo apt install curl jq -y
 ```
 Cloudflare:
 
@@ -58,7 +58,7 @@ Cloudflare:
 
 Test it:
 ```
-    curl -4 -s https://checkip.your-domain.com/myip.php
+curl -4 -s https://checkip.your-domain.com/myip.php
 ```
 You should see a plain IPv4 (e.g. `203.0.113.42`).
 
@@ -116,20 +116,20 @@ For web apps, you may choose **Proxied** to use Cloudflare WAF/caching.
 
 Recommended layout:
 ```
-    sudo mkdir -p /opt/cloudflare-ddns
-    cd /opt/cloudflare-ddns
-    # Clone or copy this repository here
-    # Example:
-    # sudo git clone https://github.com/Bertigrad/cloudflare-ddns.git .
+sudo mkdir -p /opt/cloudflare-ddns
+cd /opt/cloudflare-ddns
+# Clone or copy this repository here
+# Example:
+# sudo git clone https://github.com/Bertigrad/cloudflare-ddns.git .
 ```
 Make the script executable:
 
-   ``` sudo chmod +x /opt/cloudflare-ddns/cloudflare-ddns.sh ```
+```sudo chmod +x /opt/cloudflare-ddns/cloudflare-ddns.sh```
 
 (Optional) Copy to `/usr/local/bin`:
 ```
-    sudo cp /opt/cloudflare-ddns/cloudflare-ddns.sh /usr/local/bin/cloudflare-ddns.sh
-    sudo chmod +x /usr/local/bin/cloudflare-ddns.sh
+sudo cp /opt/cloudflare-ddns/cloudflare-ddns.sh /usr/local/bin/cloudflare-ddns.sh
+sudo chmod +x /usr/local/bin/cloudflare-ddns.sh
 ```
 ---
 
@@ -137,37 +137,37 @@ Make the script executable:
 
 Open the script in your editor:
 
-   ``` nano /opt/cloudflare-ddns/cloudflare-ddns.sh ```
+   ```nano /opt/cloudflare-ddns/cloudflare-ddns.sh```
 
 Edit the configuration section near the top.
 
 API token & zone ID:
 ```
-    CF_API_TOKEN="YOUR_API_TOKEN_HERE"
-    CF_ZONE_ID="YOUR_ZONE_ID_HERE"
+CF_API_TOKEN="YOUR_API_TOKEN_HERE"
+CF_ZONE_ID="YOUR_ZONE_ID_HERE"
 ```
 Domains to update (one or more FQDNs):
 ```
-    DOMAINS=(
-      "vpn.your-domain.com"
-      "panel.your-domain.com"
-      "test.your-domain.com"
-    )
+DOMAINS=(
+    "vpn.your-domain.com"
+    "panel.your-domain.com"
+    "test.your-domain.com"
+)
 ```
 Start with one entry if you like; you can add more later.
 
 IP endpoint:
 ```
-    CHECKIP_URL="https://checkip.your-domain.com/myip.php"
+CHECKIP_URL="https://checkip.your-domain.com/myip.php"
 ```
 If you don’t host PHP, use:
 ```
-    CHECKIP_URL="https://checkip.amazonaws.com"
+CHECKIP_URL="https://checkip.amazonaws.com"
 ```
 TTL and proxy setting (applies to all entries in `DOMAINS`):
 ```
-    TTL=300         # DNS TTL in seconds
-    PROXIED=false   # true/false for all DOMAINS
+TTL=300         # DNS TTL in seconds
+PROXIED=false   # true/false for all DOMAINS
 ```
 ---
 
@@ -175,8 +175,8 @@ TTL and proxy setting (applies to all entries in `DOMAINS`):
 
 Run once by hand:
 ```
-    cd /opt/cloudflare-ddns
-    ./cloudflare-ddns.sh
+cd /opt/cloudflare-ddns
+./cloudflare-ddns.sh
 ```
 You should see something like:
 
@@ -201,15 +201,15 @@ If you see errors:
 
 Edit your user crontab:
 ```
-    crontab -e
+crontab -e
 ```
 Add a line to run every 5 minutes:
 ```
-    */5 * * * * /opt/cloudflare-ddns/cloudflare-ddns.sh >> /var/log/cloudflare-ddns.log 2>&1
+*/5 * * * * /opt/cloudflare-ddns/cloudflare-ddns.sh >> /var/log/cloudflare-ddns.log 2>&1
 ```
 If you copied the script to `/usr/local/bin`:
 ```
-    */5 * * * * /usr/local/bin/cloudflare-ddns.sh >> /var/log/cloudflare-ddns.log 2>&1
+*/5 * * * * /usr/local/bin/cloudflare-ddns.sh >> /var/log/cloudflare-ddns.log 2>&1
 ```
 Notes:
 
@@ -218,7 +218,7 @@ Notes:
 
 Check logs:
 ```
-    tail -n 50 /var/log/cloudflare-ddns.log
+tail -n 50 /var/log/cloudflare-ddns.log
 ```
 You should see the same type of output as when you ran the script manually.
 
