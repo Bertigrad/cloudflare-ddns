@@ -124,7 +124,9 @@ cd /opt/cloudflare-ddns
 ```
 Make the script executable:
 
-```sudo chmod +x /opt/cloudflare-ddns/cloudflare-ddns.sh```
+```
+sudo chmod +x /opt/cloudflare-ddns/cloudflare-ddns.sh
+```
 
 (Optional) Copy to `/usr/local/bin`:
 ```
@@ -137,7 +139,9 @@ sudo chmod +x /usr/local/bin/cloudflare-ddns.sh
 
 Open the script in your editor:
 
-   ```nano /opt/cloudflare-ddns/cloudflare-ddns.sh```
+```
+nano /opt/cloudflare-ddns/cloudflare-ddns.sh
+```
 
 Edit the configuration section near the top.
 
