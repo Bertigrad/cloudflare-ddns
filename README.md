@@ -103,7 +103,7 @@ In Cloudflare → **DNS**, create A records for each hostname you want DDNS for,
 |------|-------|----------------------|-----------|--------------|
 | A    | vpn   | vpn.your-domain.com  | 1.2.3.4   | DNS only     |
 | A    | panel | panel.your-domain.com| 1.2.3.4   | Proxied or DNS only |
-| A    | ts    | ts.your-domain.com   | 1.2.3.4   | DNS only     |
+| A    | test    | test.your-domain.com   | 1.2.3.4   | DNS only     |
 
 The initial IP is just a placeholder; the script will overwrite it.
 
